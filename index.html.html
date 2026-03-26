@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniAIQ — AI Automation & Custom GPT Builds</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;color:#1f1f1f;overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+
+/* ── NAV ── */
+.nav{background:linear-gradient(135deg,#1a0533 0%,#2d1060 50%,#1a0533 100%);padding:14px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#f97316,#ef4444);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0}
+.logo-text{font-size:22px;font-weight:800;color:#fff}
+.logo-text span{color:#f97316}
+.nav-right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.nav-contact{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.9)}
+.nav-contact-label{font-size:11px;color:rgba(255,255,255,0.6);font-weight:500}
+.nav-contact-num{font-size:14px;font-weight:700;color:#fff}
+.nav-chat{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
+.nav-chat span{font-weight:700;color:#fff}
+.nav-quote{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.7);padding:9px 24px;border-radius:25px;font-size:13px;font-weight:600;cursor:pointer;display:inline-block;transition:all 0.2s}
+.nav-quote:hover{background:rgba(255,255,255,0.1);border-color:#fff}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0d0121 0%,#1e0550 25%,#3b0d8c 55%,#6b21a8 80%,#7c3aed 100%);position:relative;overflow:hidden;padding:64px 0 72px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(120,60,200,0.2) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(180,80,255,0.15) 0%,transparent 50%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 390px;gap:52px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:52px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:#f97316}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.8);line-height:1.72;margin-bottom:28px;max-width:500px}
+.hero-bullets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px}
+.hero-bullets li{font-size:14px;color:#fff;display:flex;align-items:center;gap:10px;font-weight:500}
+.hero-bullets li::before{content:'➤';color:#f97316;font-size:13px;flex-shrink:0}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.75);padding:13px 30px;border-radius:5px;font-size:15px;font-weight:600;display:inline-block;transition:all 0.2s}
+.btn-outline-w:hover{background:rgba(255,255,255,0.1)}
+.btn-pink{background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;border:none;padding:13px 30px;border-radius:5px;font-size:15px;font-weight:700;display:inline-block;transition:all 0.2s;box-shadow:0 4px 20px rgba(190,24,93,0.45)}
+.btn-pink:hover{background:linear-gradient(135deg,#9d174d,#831843);transform:translateY(-1px)}
+
+/* ── NOTEPAD CARD ── */
+.notepad{background:#fff;border-radius:4px;box-shadow:0 8px 50px rgba(0,0,0,0.4);position:relative}
+.notepad-rings{position:absolute;left:-14px;top:0;bottom:0;width:14px;background:repeating-linear-gradient(to bottom,#e5e7eb 0px,#e5e7eb 16px,#d1d5db 16px,#d1d5db 18px);border-radius:4px 0 0 4px}
+.notepad-rings-r{position:absolute;right:-14px;top:0;bottom:0;width:14px;background:repeating-linear-gradient(to bottom,#e5e7eb 0px,#e5e7eb 16px,#d1d5db 16px,#d1d5db 18px);border-radius:0 4px 4px 0}
+.notepad-head{background:linear-gradient(135deg,#1e3a8a 0%,#7c3aed 50%,#dc2626 100%);padding:20px 24px}
+.notepad-head h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:2px}
+.notepad-head h3 em{font-style:normal;color:#f97316}
+.notepad-head p{font-size:12px;color:rgba(255,255,255,0.85);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+.notepad-body{padding:18px 24px 8px}
+.nf{width:100%;padding:12px 15px;border:1.5px solid #e5e7eb;border-radius:5px;font-family:'Poppins',sans-serif;font-size:13.5px;color:#374151;margin-bottom:11px;outline:none;background:#fff;transition:border-color 0.2s}
+.nf:focus{border-color:#7c3aed}
+.nf::placeholder{color:#9ca3af}
+.nf-btn{width:100%;background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;border:none;padding:14px;border-radius:5px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:0.3px;transition:all 0.2s}
+.nf-btn:hover{background:linear-gradient(135deg,#9d174d,#831843)}
+.notepad-foot{padding:10px 24px 16px;text-align:center;font-size:11px;color:#9ca3af}
+
+/* ── SERVICES ── */
+.sec-white{padding:64px 0;background:#fff}
+.sec-light{padding:64px 0;background:#f8f7ff}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7c3aed;margin-bottom:8px}
+.sec-h{font-size:32px;font-weight:800;color:#111827;line-height:1.2;margin-bottom:14px}
+.sec-p{font-size:15px;color:#6b7280;line-height:1.78;max-width:640px}
+.tc{text-align:center}.tc .sec-p{margin:0 auto 38px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+.svc-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:26px 18px;text-align:center;transition:all 0.22s;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(124,58,237,0.13);border-color:#c4b5fd}
+.svc-icon{font-size:42px;display:block;margin-bottom:13px}
+.svc-name{font-size:15px;font-weight:700;color:#111827;margin-bottom:7px}
+.svc-desc{font-size:13px;color:#6b7280;line-height:1.65}
+.sec-ctas{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.btn-purple{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;padding:13px 30px;border-radius:5px;font-size:14.5px;font-weight:700;display:inline-block;transition:all 0.2s;box-shadow:0 4px 16px rgba(124,58,237,0.3)}
+.btn-purple:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(124,58,237,0.4)}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:38px}
+.why-item{display:flex;gap:16px;align-items:flex-start}
+.why-num{font-size:62px;font-weight:900;color:#7c3aed;opacity:0.1;line-height:1;flex-shrink:0;min-width:56px}
+.why-title{font-size:16px;font-weight:700;color:#111827;margin-bottom:7px}
+.why-desc{font-size:13.5px;color:#6b7280;line-height:1.72}
+
+/* ── APART — light bg with subtle pattern, like screenshot ── */
+.apart{background:#f0eeff;padding:64px 0;position:relative;overflow:hidden}
+.apart::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(124,58,237,0.08)'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.apart .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;position:relative;z-index:1}
+.apart-h{font-size:28px;font-weight:800;color:#111827;line-height:1.25;margin-bottom:12px}
+.apart-p{font-size:14.5px;color:#4b5563;line-height:1.78;margin-bottom:22px}
+.apart-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.apart-item{display:flex;align-items:center;gap:8px;font-size:14px;color:#1f2937;font-weight:500}
+.apart-item::before{content:'➤';color:#f97316;font-size:13px;flex-shrink:0}
+.btn-outlined-dark{background:transparent;color:#1f2937;border:2px solid #1f2937;padding:12px 28px;border-radius:5px;font-size:14px;font-weight:700;display:inline-block;transition:all 0.2s}
+.btn-outlined-dark:hover{background:#1f2937;color:#fff}
+.apart-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.astat{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.astat-n{font-size:40px;font-weight:800;color:#111827;line-height:1}
+.astat-n em{font-style:normal;color:#f97316}
+.astat-l{font-size:12px;color:#9ca3af;margin-top:5px}
+
+/* ── CTA BAND ── */
+.cta-band{background:linear-gradient(135deg,#1e0550,#3b0d8c);padding:36px 0;text-align:center}
+.cta-band h2{font-size:28px;font-weight:800;color:#fff;margin-bottom:8px}
+.cta-band p{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:24px}
+.cta-band-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── PROCESS ── */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;position:relative}
+.proc-grid::before{content:'';position:absolute;top:34px;left:12%;right:12%;height:2px;background:#e5e7eb;z-index:0}
+.proc{text-align:center;position:relative;z-index:1}
+.proc-circle{width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid #7c3aed;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#7c3aed;margin:0 auto 16px;box-shadow:0 0 0 6px #fff}
+.proc-h{font-size:15px;font-weight:700;color:#111827;margin-bottom:6px}
+.proc-p{font-size:13px;color:#6b7280;line-height:1.65}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.pcard{background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;padding:28px;position:relative;transition:all 0.22s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.09)}
+.pcard.hot{border-color:#7c3aed;border-width:2px;transform:translateY(-10px);box-shadow:0 16px 44px rgba(124,58,237,0.18)}
+.hot-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;font-size:11px;font-weight:700;padding:4px 18px;border-radius:20px;white-space:nowrap}
+.ptier{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9ca3af;margin-bottom:10px}
+.pprice{font-size:54px;font-weight:800;color:#111827;line-height:1}
+.pprice sup{font-size:22px;vertical-align:super}
+.psub{font-size:12.5px;color:#9ca3af;margin-top:5px;margin-bottom:18px}
+.phr{height:1px;background:#f3f4f6;margin:18px 0}
+.pfeats{list-style:none;display:flex;flex-direction:column;gap:10px}
+.pfeats li{font-size:14px;display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.pfeats li::before{content:'✓';color:#16a34a;font-weight:800;flex-shrink:0;margin-top:1px}
+.pbtn{display:block;text-align:center;margin-top:22px;padding:13px;border-radius:6px;font-size:14.5px;font-weight:700;transition:all 0.2s}
+.pbtn-out{border:2px solid #111827;color:#111827}
+.pbtn-out:hover{background:#111827;color:#fff}
+.pbtn-purple{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border:none}
+.pbtn-purple:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,0.4)}
+
+/* ── TESTIMONIALS — horizontal scroll row like screenshot ── */
+.t-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px;overflow-x:auto;padding-bottom:8px}
+.tcard{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;min-width:200px;transition:all 0.2s}
+.tcard.featured{background:linear-gradient(135deg,#1e0550,#3b0d8c);border-color:transparent}
+.tcard.featured .ttxt{color:rgba(255,255,255,0.9)}
+.tcard.featured .tname{color:#fff}
+.tcard.featured .trole{color:rgba(255,255,255,0.6)}
+.tcard.featured .tstars{color:#f59e0b}
+.tcard.featured .tfoot{border-color:rgba(255,255,255,0.1)}
+.tav-wrap{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tav{width:44px;height:44px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.tname{font-size:14px;font-weight:700;color:#111827}
+.trole{font-size:11px;color:#9ca3af}
+.tstars{color:#f59e0b;font-size:13px;letter-spacing:1px;margin-bottom:8px}
+.ttxt{font-size:12.5px;color:#374151;line-height:1.7;font-style:italic}
+
+/* ── FAQ — dark purple with person image left ── */
+.faq-sec{background:linear-gradient(135deg,#0d0121,#1e0550,#2d1060);padding:64px 0;position:relative;overflow:hidden}
+.faq-sec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.faq-left{position:relative}
+.faq-person{width:100%;max-width:420px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(190,24,93,0.2));min-height:400px;display:flex;align-items:flex-end;justify-content:center}
+.faq-person-inner{width:200px;height:320px;background:linear-gradient(180deg,rgba(200,160,255,0.3) 0%,rgba(150,100,220,0.5) 100%);border-radius:50% 50% 0 0;margin-bottom:0;position:relative}
+.faq-person-head{width:80px;height:80px;background:rgba(200,170,240,0.6);border-radius:50%;position:absolute;top:-40px;left:50%;transform:translateX(-50%)}
+.faq-eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px}
+.faq-h{font-size:38px;font-weight:900;color:#fff;line-height:1.12;margin-bottom:28px}
+.faq-item{border:1px solid rgba(255,255,255,0.15);border-radius:6px;margin-bottom:10px;background:rgba(255,255,255,0.05);overflow:hidden;backdrop-filter:blur(4px)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:16px 20px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,0.9);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color 0.2s}
+.faq-q:hover{color:#fff}
+.faq-ico{font-size:20px;color:#f97316;flex-shrink:0;transition:transform 0.22s;font-weight:300;line-height:1}
+.faq-a{display:none;padding:0 20px 16px;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+
+/* ── CONTACT — dark purple, 2-col form ── */
+.contact{background:linear-gradient(135deg,#0d0121,#1e0550,#3b0d8c);padding:64px 0;text-align:center}
+.contact h2{font-size:34px;font-weight:800;color:#fff;margin-bottom:6px}
+.contact-sub{font-size:16px;color:rgba(255,255,255,0.6);margin-bottom:36px}
+.contact-form{max-width:780px;margin:0 auto}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.cf-input{width:100%;padding:14px 18px;border:1.5px solid rgba(255,255,255,0.15);border-radius:6px;font-family:'Poppins',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,0.08);outline:none;transition:border-color 0.2s}
+.cf-input::placeholder{color:rgba(255,255,255,0.4)}
+.cf-input:focus{border-color:rgba(255,255,255,0.4)}
+.cf-submit{width:100%;background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;border:none;padding:16px;border-radius:6px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px;transition:all 0.2s;letter-spacing:0.3px}
+.cf-submit:hover{background:linear-gradient(135deg,#9d174d,#831843);transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{background:#0a0015;padding:16px 0;text-align:center}
+footer .wrap{display:flex;align-items:center;justify-content:center}
+.fcopy{font-size:13px;color:rgba(255,255,255,0.35)}
+
+@media(max-width:960px){
+  .hero .wrap,.apart .wrap,.faq-sec .wrap{grid-template-columns:1fr}
+  .notepad{display:none}
+  .svc-grid,.why-grid,.price-grid,.proc-grid{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+  .t-row{grid-template-columns:repeat(2,1fr)}
+  .proc-grid::before{display:none}
+  .faq-left{display:none}
+  .sec-white,.sec-light{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="wrap">
+    <div class="logo">
+      <div class="logo-icon">O</div>
+      <div class="logo-text">Omni<span>AIQ</span></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-contact">
+        <span style="color:rgba(255,255,255,0.6);font-size:18px">📞</span>
+        <div>
+          <div class="nav-contact-label">TALK TO US</div>
+          <div class="nav-contact-num">(800) 555-0000</div>
+        </div>
+      </div>
+      <div class="nav-chat">
+        <span style="font-size:18px">💬</span>
+        <div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6)">Available 24/7</div>
+          <span>Live Chat</span>
+        </div>
+      </div>
+      <a href="#contact" class="nav-quote">Get a free Quote</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Automate Your<br>Business &amp; <em>Save<br>10+ Hours</em> a Week</h1>
+      <p class="hero-sub">We offer exclusive AI automation services using Make.com, Zapier and custom GPT builds to make sure your business runs 24/7 on autopilot.</p>
+      <ul class="hero-bullets">
+        <li>100% done-for-you automation</li>
+        <li>Unlimited revisions</li>
+        <li>5+ years experience</li>
+        <li>Error-free and tested builds</li>
+      </ul>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-outline-w">Request a Quote</a>
+        <a href="#contact" class="btn-pink">Talk to Us</a>
+      </div>
+    </div>
+    <div style="position:relative;padding:0 14px">
+      <div class="notepad">
+        <div class="notepad-rings"></div>
+        <div class="notepad-rings-r"></div>
+        <div class="notepad-head">
+          <h3>UPTO <em>40% OFF</em></h3>
+          <p>ON OUR AI AUTOMATION SERVICES</p>
+        </div>
+        <div class="notepad-body">
+          <input class="nf" type="text" placeholder="Full Name" />
+          <input class="nf" type="email" placeholder="Email Address" />
+          <input class="nf" type="tel" placeholder="Phone number" />
+          <input class="nf" type="text" placeholder="Business Type" />
+          <button class="nf-btn" onclick="this.textContent='Request Sent ✓';this.style.background='#15803d'">Submit your Request</button>
+        </div>
+        <div class="notepad-foot">Offer Valid For The First 10 Signups Only!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec-white tc">
+  <div class="wrap">
+    <div class="eyebrow">What We Do</div>
+    <h2 class="sec-h">We Automate Your Business Like Pros!</h2>
+    <p class="sec-p">OmniAIQ brings you the most powerful AI automation services that eliminate manual work, connect your tools, and let your business run on autopilot — 24 hours a day, 7 days a week.</p>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">⚙️</span><div class="svc-name">Make.com Workflows</div><p class="svc-desc">Complex multi-step automations connecting all your apps for high-volume business processes.</p></div>
+      <div class="svc-card"><span class="svc-icon">⚡</span><div class="svc-name">Zapier Automations</div><p class="svc-desc">Connect 5,000+ apps instantly with smart Zaps that fire automatically. Live in 48 hours.</p></div>
+      <div class="svc-card"><span class="svc-icon">🤖</span><div class="svc-name">Custom GPT Builds</div><p class="svc-desc">AI assistants trained on your business, handling support, sales and onboarding 24/7.</p></div>
+      <div class="svc-card"><span class="svc-icon">🔗</span><div class="svc-name">Full System Builds</div><p class="svc-desc">End-to-end automation combining Make.com, Zapier and GPT into one seamless system.</p></div>
+    </div>
+    <div class="sec-ctas">
+      <a href="#contact" class="btn-pink">Request a Quote</a>
+      <a href="#contact" class="btn-purple">Talk to Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="sec-light">
+  <div class="wrap">
+    <div class="eyebrow">Why Choose Us</div>
+    <h2 class="sec-h">Why Hire OmniAIQ?</h2>
+    <p class="sec-p">OmniAIQ is a specialist AI automation team with proven experience across every industry. Here's why you need to work with us!</p>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-num">1</div><div><div class="why-title">Done-For-You, Fully Tested</div><p class="why-desc">We test every step rigorously before delivery. You receive a working automation, not a work-in-progress.</p></div></div>
+      <div class="why-item"><div class="why-num">2</div><div><div class="why-title">Delivered in 48 Hours</div><p class="why-desc">Most projects are fully delivered within 24–48 hours of your discovery call. Fast and efficient every time.</p></div></div>
+      <div class="why-item"><div class="why-num">3</div><div><div class="why-title">Clear Video Walkthrough</div><p class="why-desc">Every delivery includes a full Loom video so you understand exactly how it works — no technical knowledge required.</p></div></div>
+      <div class="why-item"><div class="why-num">4</div><div><div class="why-title">Affordable Packages</div><p class="why-desc">Starting from just $99, our packages give small businesses enterprise-level automation at a price that makes sense.</p></div></div>
+      <div class="why-item"><div class="why-num">5</div><div><div class="why-title">Post-Delivery Support</div><p class="why-desc">We don't disappear after payment. Every package includes post-delivery support so everything keeps running smoothly.</p></div></div>
+      <div class="why-item"><div class="why-num">6</div><div><div class="why-title">5,000+ App Integrations</div><p class="why-desc">If your app exists, we can connect it. We work across the full Make.com and Zapier ecosystem — 5,000+ apps.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- APART — light bg, two-col bullets, outlined CTA -->
+<div class="apart">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">What Sets Us Apart</div>
+      <h2 class="apart-h">What Sets OmniAIQ Apart From Every Other Automation Service?</h2>
+      <p class="apart-p">OmniAIQ is a dedicated AI automation specialist with a proven track record of delivering results fast. Here's what makes us genuinely different from everyone else.</p>
+      <div class="apart-cols">
+        <div class="apart-item">100% done-for-you builds</div>
+        <div class="apart-item">Fast turnaround guaranteed</div>
+        <div class="apart-item">Full error handling included</div>
+        <div class="apart-item">Find bottlenecks and fix them</div>
+        <div class="apart-item">In-depth process knowledge</div>
+        <div class="apart-item">Maintain automations ongoing</div>
+      </div>
+      <a href="#contact" class="btn-outlined-dark">Consult our Experts &amp; Save 40%</a>
+    </div>
+    <div>
+      <div class="cta-band" style="border-radius:10px;margin-bottom:20px;padding:28px">
+        <h2 style="font-size:22px;margin-bottom:8px">Boost Your Business by Automating Everything!</h2>
+        <p style="margin-bottom:20px">Let OmniAIQ eliminate manual work so you can focus on growth.</p>
+        <div class="cta-band-btns">
+          <a href="#contact" class="btn-pink">Request a Quote</a>
+          <a href="#contact" class="btn-outline-w" style="font-size:14px;padding:11px 24px">Talk to Us</a>
+        </div>
+      </div>
+      <div class="apart-stats">
+        <div class="astat"><div class="astat-n">500<em>+</em></div><div class="astat-l">Businesses Automated</div></div>
+        <div class="astat"><div class="astat-n">48<em>h</em></div><div class="astat-l">Avg Delivery Time</div></div>
+        <div class="astat"><div class="astat-n">5<em>★</em></div><div class="astat-l">Fiverr Rating</div></div>
+        <div class="astat"><div class="astat-n">10<em>+</em></div><div class="astat-l">Hours Saved/Week</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="sec-white tc">
+  <div class="wrap">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="sec-h">How We Flawlessly Build Your Automation</h2>
+    <p class="sec-p">A simple 4-step process from your first call to a fully working automation — with zero technical knowledge required on your end.</p>
+    <div class="proc-grid">
+      <div class="proc"><div class="proc-circle">1</div><div class="proc-h">Free Discovery Call</div><p class="proc-p">We map your workflow and identify exactly what to automate for maximum impact.</p></div>
+      <div class="proc"><div class="proc-circle">2</div><div class="proc-h">We Build It</div><p class="proc-p">Full build in Make.com, Zapier or GPT — every step tested before delivery.</p></div>
+      <div class="proc"><div class="proc-circle">3</div><div class="proc-h">Video Walkthrough</div><p class="proc-p">You receive a full Loom video explaining exactly how your automation works.</p></div>
+      <div class="proc"><div class="proc-circle">4</div><div class="proc-h">You're Live</div><p class="proc-p">Your automation runs 24/7. We stay available — no ghosting after payment.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="sec-light tc">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="sec-h">Simple, Transparent Pricing</h2>
+    <p class="sec-p">No hidden fees. Every project starts with a free 20-minute consultation so you only pay for exactly what your business needs.</p>
+    <div class="price-grid">
+      <div class="pcard">
+        <div class="ptier">Starter</div>
+        <div class="pprice"><sup>$</sup>99</div>
+        <div class="psub">per automation</div>
+        <div class="phr"></div>
+        <ul class="pfeats">
+          <li>1 automation or simple Zap</li>
+          <li>Up to 5 workflow steps</li>
+          <li>1 revision included</li>
+          <li>48-hour delivery</li>
+          <li>Video walkthrough</li>
+        </ul>
+        <a href="#contact" class="pbtn pbtn-out">Get Started</a>
+      </div>
+      <div class="pcard hot">
+        <div class="hot-badge">MOST POPULAR</div>
+        <div class="ptier">Professional</div>
+        <div class="pprice"><sup>$</sup>299</div>
+        <div class="psub">per project</div>
+        <div class="phr"></div>
+        <ul class="pfeats">
+          <li>Multi-step workflow system</li>
+          <li>Up to 3 automations</li>
+          <li>Error handling included</li>
+          <li>2 revisions included</li>
+          <li>Priority 24-hour delivery</li>
+          <li>2-week support included</li>
+        </ul>
+        <a href="#contact" class="pbtn pbtn-purple">Get Started</a>
+      </div>
+      <div class="pcard">
+        <div class="ptier">Enterprise</div>
+        <div class="pprice"><sup>$</sup>599</div>
+        <div class="psub">full system build</div>
+        <div class="phr"></div>
+        <ul class="pfeats">
+          <li>Complete automation system</li>
+          <li>Custom GPT included</li>
+          <li>Make.com + Zapier combined</li>
+          <li>Unlimited revisions</li>
+          <li>30-day priority support</li>
+          <li>Monthly retainer available</li>
+        </ul>
+        <a href="#contact" class="pbtn pbtn-out">Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS — horizontal row, one dark featured card -->
+<div class="sec-white tc">
+  <div class="wrap">
+    <div class="eyebrow">Client Results</div>
+    <h2 class="sec-h">What Our Clients Say About Us</h2>
+    <p class="sec-p">The automations we've built have transformed businesses across industries. See what our clients think about working with OmniAIQ.</p>
+    <div class="t-row">
+      <div class="tcard">
+        <div class="tav-wrap"><div class="tav">👤</div><div><div class="tname">Naveed T.</div><div class="trole">E-commerce Store Owner</div></div></div>
+        <div class="tstars">★★★★★</div>
+        <p class="ttxt">"Automated our entire onboarding. What took 3 hours now runs on its own. Absolutely game-changing."</p>
+      </div>
+      <div class="tcard">
+        <div class="tav-wrap"><div class="tav">👤</div><div><div class="tname">Jennifer T.</div><div class="trole">Digital Marketing Agency</div></div></div>
+        <div class="tstars">★★★★★</div>
+        <p class="ttxt">"The custom GPT handles 80% of our support queries. Cut our workload by 10+ hours every week."</p>
+      </div>
+      <div class="tcard featured">
+        <div class="tav-wrap"><div class="tav">👤</div><div><div class="tname">Carlos M.</div><div class="trole">SaaS Startup Founder</div></div></div>
+        <div class="tstars">★★★★★</div>
+        <p class="ttxt">"Delivered in 48 hours, full video walkthrough, followed up a week later. Truly professional service."</p>
+      </div>
+      <div class="tcard">
+        <div class="tav-wrap"><div class="tav">👤</div><div><div class="tname">Rachel T.</div><div class="trole">Operations Manager</div></div></div>
+        <div class="tstars">★★★★★</div>
+        <p class="ttxt">"Make.com workflow saving us 8 hours every week. Built exactly to our spec, first time."</p>
+      </div>
+      <div class="tcard">
+        <div class="tav-wrap"><div class="tav">👤</div><div><div class="tname">Michael B.</div><div class="trole">Online Business Coach</div></div></div>
+        <div class="tstars">★★★★★</div>
+        <p class="ttxt">"Zapier setup connecting 6 apps seamlessly. No more copy-pasting data between tools ever again."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ — dark purple bg, person silhouette left, accordion right -->
+<div class="faq-sec">
+  <div class="wrap">
+    <div class="faq-left">
+      <div class="faq-eyebrow">Find all the answers here</div>
+      <div class="faq-h">Frequently<br>Asked<br>Questions</div>
+      <div class="faq-person">
+        <div class="faq-person-inner">
+          <div class="faq-person-head"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="faq-item open"><button class="faq-q" onclick="faq(this)">Do I need any technical knowledge? <span class="faq-ico">−</span></button><div class="faq-a">Not at all. You tell us what manual tasks are costing you time — we handle the entire build, testing and delivery. You receive a full video walkthrough so you understand everything without any technical background.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">How long does a typical project take? <span class="faq-ico">+</span></button><div class="faq-a">Most projects are delivered within 24–48 hours of our discovery call. More complex enterprise builds may take 3–5 days. We always confirm the timeline upfront before any work begins.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">What apps and tools can you connect? <span class="faq-ico">+</span></button><div class="faq-a">Using Make.com and Zapier we can connect over 5,000 apps — including Gmail, Slack, HubSpot, Shopify, Stripe, Notion, Airtable, Google Sheets, Calendly, Trello and thousands more.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">What if my automation stops working after delivery? <span class="faq-ico">+</span></button><div class="faq-a">All plans include post-delivery support. Professional includes 2 weeks and Enterprise includes 30 days. We don't close the project until you're completely satisfied.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Can you build a Custom GPT for my business? <span class="faq-ico">+</span></button><div class="faq-a">Yes. We build custom GPT assistants trained on your documents, FAQs and brand voice — handling support, sales and onboarding 24/7 without any staff.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Is my information kept confidential? <span class="faq-ico">+</span></button><div class="faq-a">Absolutely. We treat all client information with complete confidentiality and never share or disclose any details about your business or workflows to any third party.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT — dark purple, 2-col form, pink submit -->
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get In Touch With Our Experienced</h2>
+    <p class="contact-sub">AI Automation Experts</p>
+    <div class="contact-form">
+      <div class="cf-row">
+        <input class="cf-input" type="text" placeholder="First Name" />
+        <input class="cf-input" type="text" placeholder="Last Name" />
+      </div>
+      <div class="cf-row">
+        <input class="cf-input" type="email" placeholder="Email address" />
+        <input class="cf-input" type="tel" placeholder="Phone number" />
+      </div>
+      <button class="cf-submit" onclick="this.textContent='Request Sent ✓';this.style.background='#15803d'">Submit your request</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p class="fcopy">© 2026 OmniAIQ. All Right Reserved.</p>
+  </div>
+</footer>
+
+<script>
+function faq(btn){
+  const item=btn.closest('.faq-item');
+  const ico=btn.querySelector('.faq-ico');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>{
+    i.classList.remove('open');
+    i.querySelector('.faq-ico').textContent='+';
+  });
+  if(!wasOpen){item.classList.add('open');ico.textContent='−';}
+}
+</script>
+</body>
+</html>
